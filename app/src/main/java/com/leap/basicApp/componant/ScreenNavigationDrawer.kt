@@ -99,7 +99,7 @@ import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenNavigationDrawer(){
+fun ScreenNavigationDrawer(onBack: () -> Unit = {}){
     data class NavigationBarItem(
         val id : Int,
         @DrawableRes val icon: Int,
@@ -153,19 +153,10 @@ fun ScreenNavigationDrawer(){
                 TopAppBar(
                     navigationIcon = {
                         IconButton(
-                            onClick = {
-                                scope.launch {
-                                    if (drawerState.isOpen) {
-                                        drawerState.close()
-                                    }else{
-                                        drawerState.open()
-                                    }
-                                }
-                            },
-
+                            onClick = onBack
                             ) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_more_24),
+                                painter = painterResource(R.drawable.ic_arrow_back),
                                 contentDescription = ""
                             )
                         }

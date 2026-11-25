@@ -87,7 +87,7 @@ import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenLoadingAndProgress(){
+fun ScreenLoadingAndProgress(onBack: () -> Unit = {}){
 
     val coroutineScope = rememberCoroutineScope()
     var openDialog by remember { mutableStateOf(false) }
@@ -132,7 +132,7 @@ fun ScreenLoadingAndProgress(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {},
+                        onClick = onBack,
 
                     ) {
                         Icon(

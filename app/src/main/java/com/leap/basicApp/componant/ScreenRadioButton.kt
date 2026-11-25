@@ -63,7 +63,7 @@ import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenRadioButton(){
+fun ScreenRadioButton(onBack: () -> Unit = {}){
     val listOfSugar = listOf<OptionalModel>(
         OptionalModel(id = sugar.PERCENTAGE_00.code, label = "No Sugar"),
         OptionalModel(id = sugar.PERCENTAGE_25.code, label = "25%"),
@@ -86,7 +86,7 @@ fun ScreenRadioButton(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back ),

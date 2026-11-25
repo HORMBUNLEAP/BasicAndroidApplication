@@ -67,7 +67,7 @@ import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenDatePicker(){
+fun ScreenDatePicker(onBack: () -> Unit = {}){
     val datePickerState = rememberDatePickerState()
     val selectedDate = datePickerState.selectedDateMillis ?.let{
         convertMillisToDate(it, DateTimeFormatPattern.yyyy_MM_dd.format)
@@ -84,7 +84,7 @@ fun ScreenDatePicker(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back ),

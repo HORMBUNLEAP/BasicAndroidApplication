@@ -58,7 +58,7 @@ import kotlinx.coroutines.selects.select
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenChips(){
+fun ScreenChips(onBack: () -> Unit = {}){
     data class CheckModel(
         val id: Int,
         var checked: Boolean,
@@ -145,7 +145,7 @@ fun ScreenChips(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back ),

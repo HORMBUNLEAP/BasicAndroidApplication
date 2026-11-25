@@ -65,7 +65,7 @@ import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenBottomSheet() {
+fun ScreenBottomSheet(onBack: () -> Unit = {}) {
     var isShowButtonSheet by remember { mutableStateOf(false) }
     var sugar01 by remember { mutableStateOf<OptionalModel?>(null) }
     var size01 by remember { mutableStateOf<OptionalModel?>(null) }
@@ -75,7 +75,7 @@ fun ScreenBottomSheet() {
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),

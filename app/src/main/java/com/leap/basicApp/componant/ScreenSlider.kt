@@ -74,7 +74,7 @@ import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenSlider() {
+fun ScreenSlider(onBack: () -> Unit = {}) {
     var sliderPosition1 by remember { mutableFloatStateOf(0.0f) }
     var sliderPosition2 by remember { mutableFloatStateOf(0.0f) }
     Scaffold(
@@ -83,7 +83,7 @@ fun ScreenSlider() {
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),

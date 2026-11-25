@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -75,17 +76,16 @@ import com.leap.basicApp.ui.theme.Surface
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-
+@Preview
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenDialog(){
-    // 1. Data class definition
+fun ScreenDialog(onBack: () -> Unit = {}) {
+
     data class InvoiceField(
         val label: String,
         val value: String
     )
 
-// 2. Data structured by sections matching the UI screenshot
     val invoiceSections = mapOf(
         "General Info" to listOf(
             InvoiceField(label = "Invoice No", value = "INV-0001"),
@@ -102,41 +102,38 @@ fun ScreenDialog(){
             InvoiceField(label = "Total", value = "$1320.00")
         )
     )
-    val invoicePairs = listOf(
-        "Invoice Number" to "INV-2026-0821",
-        "Date" to "August 21, 2026",
-        "Total Due" to "$1,584.00"
-    )
-    var openDialog by remember { mutableStateOf(false) }
-    var openFullScreenDialog by remember { mutableStateOf(true) }
+
     val invoice = """
-        
-            ========================================
-                         INVOICE DETAILS            
-            ========================================
-            Invoice Number : INV-2026-0821
-            Date           : August 21, 2026
-            Due Date       : September 20, 2026
-            ----------------------------------------
-            CUSTOMER INFORMATION
-            ----------------------------------------
-            Client Name    : Acme Corporation
-            Email          : billing@acme.com
-            ----------------------------------------
-            LINE ITEMS
-            ----------------------------------------
-            Item 1         : Web Development Work   $1,200.00
-            Item 2         : Cloud Hosting (1 Yr)     $240.00
-            ----------------------------------------
-            PAYMENT SUMMARY
-            ----------------------------------------
-            Subtotal       : $1,440.00
-            Tax (10%)      :   $144.00
-            TOTAL DUE      : $1,584.00
-            ========================================
-       
+        ========================================
+                     INVOICE DETAILS            
+        ========================================
+        Invoice Number : INV-2026-0821
+        Date           : August 21, 2026
+        Due Date       : September 20, 2026
+        ----------------------------------------
+        CUSTOMER INFORMATION
+        ----------------------------------------
+        Client Name    : Acme Corporation
+        Email          : billing@acme.com
+        ----------------------------------------
+        LINE ITEMS
+        ----------------------------------------
+        Item 1         : Web Development Work   $1,200.00
+        Item 2         : Cloud Hosting (1 Yr)     $240.00
+        ----------------------------------------
+        PAYMENT SUMMARY
+        ----------------------------------------
+        Subtotal       : $1,440.00
+        Tax (10%)      :   $144.00
+        TOTAL DUE      : $1,584.00
+        ========================================
     """.trimIndent()
-    if(openDialog){
+
+    var openDialog by remember { mutableStateOf(false) }
+    var openFullScreenDialog by remember { mutableStateOf(false) }
+
+    // ========== Alert Dialog ==========
+    if (openDialog) {
         AlertDialog(
             icon = {
                 Icon(
@@ -144,63 +141,44 @@ fun ScreenDialog(){
                     contentDescription = "Example Icon"
                 )
             },
-            title = {
-                Text(text = "dialogTitle")
-            },
-            text = {
-                Text(text = "This is my alert Dialog Contain")
-            },
-            onDismissRequest = {
-//                openDialog = false
-            },
+            title = { Text(text = "dialogTitle") },
+            text = { Text(text = "This is my alert Dialog Contain") },
+            onDismissRequest = { openDialog = false },
             confirmButton = {
-                TextButton(
-                    onClick = {
-                        println("Perform Action Base On Virtual Task")
-                        openDialog = false
-                    }
-                ) {
+                TextButton(onClick = {
+                    println("Perform Action Base On Virtual Task")
+                    openDialog = false
+                }) {
                     Text("Confirm")
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = {
-                        openDialog = false
-                    }
-                ) {
+                TextButton(onClick = { openDialog = false }) {
                     Text("Dismiss")
                 }
             }
         )
     }
-    if(openFullScreenDialog) {
+
+    // ========== Full Screen Dialog ==========
+    if (openFullScreenDialog) {
         Dialog(
-            onDismissRequest = {
-                openDialog = true
-            },
-            properties = DialogProperties(
-                usePlatformDefaultWidth = false
-            ),
+            onDismissRequest = { openFullScreenDialog = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
         ) {
             Surface(
-                modifier = Modifier
-                    .fillMaxSize(),
-                color = MaterialTheme.colorScheme.background.copy(alpha = 0.8f)
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize(),
+                Column(modifier = Modifier.fillMaxSize()) {
 
-                    ) {
-
+                    // Header
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp)
                             .height(56.dp),
-                        verticalAlignment  = Alignment.CenterVertically,
-
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             modifier = Modifier.weight(1f),
@@ -209,9 +187,7 @@ fun ScreenDialog(){
                             fontWeight = FontWeight.Bold
                         )
                         IconButton(
-                            onClick = {
-                                openFullScreenDialog = false
-                            },
+                            onClick = { openFullScreenDialog = false },
                             colors = IconButtonDefaults.iconButtonColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
                                 contentColor = MaterialTheme.colorScheme.surface
@@ -219,112 +195,86 @@ fun ScreenDialog(){
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.close),
-                                contentDescription = "",
+                                contentDescription = "Close",
                                 tint = MaterialTheme.colorScheme.background
                             )
                         }
-
                     }
-                    /*
-                    Dialog Content
-                     */
+
+                    // Content
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f)
-                            .padding(16.dp)
-                        ,
+                            .padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
-
                     ) {
-                        invoiceSections.forEach {
-                            (title, items)->
+                        invoiceSections.forEach { (title, items) ->
                             Box(
                                 modifier = Modifier
                                     .wrapContentHeight()
                                     .fillMaxWidth()
-                                    .background(color = MaterialTheme.colorScheme.primary.copy(0.8f)),
+                                    .background(MaterialTheme.colorScheme.primary.copy(0.8f))
                             ) {
                                 Text(
-                                    modifier = Modifier.padding(vertical = 8.dp, horizontal = 10.dp ),
+                                    modifier = Modifier.padding(vertical = 8.dp, horizontal = 10.dp),
                                     text = title,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp,
                                     color = MaterialTheme.colorScheme.background.copy(0.7f)
                                 )
                             }
-                            items.forEach { (label,value)->
+
+                            items.forEach { field ->
                                 Row(
-                                    Modifier.fillMaxWidth()
-                                        .padding(horizontal = 8.dp)
-                                        .padding(vertical = 16.dp)
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 8.dp, vertical = 16.dp)
                                 ) {
-                                    Text(
-                                        modifier = Modifier.weight(1f),
-                                        text = label
-                                    )
-                                    Text(
-                                        modifier = Modifier.weight(1f),
-                                        text = value
-                                    )
+                                    Text(modifier = Modifier.weight(1f), text = field.label)
+                                    Text(modifier = Modifier.weight(1f), text = field.value)
                                 }
                                 HorizontalDivider()
-
                             }
-
                         }
                     }
 
-                    /*
-                    Dialog footer
-                     */
-
-
+                    // Footer
                     Button(
                         modifier = Modifier
-                            .fillMaxWidth(),
-                        onClick = {
-
-                        },
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        onClick = { openFullScreenDialog = false }
                     ) {
                         Text("Confirm")
                     }
                 }
-
             }
         }
     }
 
+    // ========== Main Screen ==========
     Scaffold(
         modifier = Modifier.navigationBarsPadding(),
         topBar = {
             TopAppBar(
                 navigationIcon = {
-                    IconButton(
-                        onClick = {},
-
-                    ) {
+                    IconButton(onClick = onBack) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back ),
-                            contentDescription = ""
+                            painter = painterResource(R.drawable.ic_arrow_back),
+                            contentDescription = "Back"
                         )
                     }
                 },
                 actions = {
-                    IconButton(
-                        onClick = {}
-                    ) {
+                    IconButton(onClick = {}) {
                         Icon(
                             painter = painterResource(R.drawable.outline_notifications),
-                            contentDescription = ""
+                            contentDescription = null
                         )
                     }
                 },
-                title = {
-                    Text(
-                        text = "Dialog"
-                    )
-                },
+                title = { Text("Screen Dialog") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     navigationIconContentColor = colorResource(R.color.purple_700)
@@ -332,51 +282,39 @@ fun ScreenDialog(){
             )
         },
         bottomBar = {
-            Row(
-                Modifier.fillMaxWidth(),
-            ) {
+            Row(Modifier.fillMaxWidth()) {
                 Button(
-                    modifier = Modifier
-                        .weight(1f),
-                    onClick = {
-                        openDialog = true
-                    }
+                    modifier = Modifier.weight(1f),
+                    onClick = { openDialog = true }
                 ) {
                     Text("Alert Dialog")
                 }
-
                 Button(
-                    modifier = Modifier
-                        .weight(1f),
-                    onClick = {
-                        openFullScreenDialog = true
-                    }
+                    modifier = Modifier.weight(1f),
+                    onClick = { openFullScreenDialog = true }
                 ) {
                     Text("Full Dialog")
                 }
             }
         }
-
-    ) {padding->
+    ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(padding)
+                .padding(paddingValues)
                 .fillMaxSize(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-          Text(
-              modifier = Modifier
-                  .fillMaxWidth()
-                  .padding(16.dp),
-              text = invoice,
-
-          )
-
+            Text(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                text = invoice
+            )
         }
-
     }
 }
+
 
 @Preview(showBackground = false)
 @Composable

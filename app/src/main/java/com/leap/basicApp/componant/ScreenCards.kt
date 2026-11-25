@@ -57,7 +57,7 @@ import com.leap.basicApp.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenCards(){
+fun ScreenCards(onBack: () -> Unit = {}){
 
     var scroolState = rememberScrollState()
     val isDialop= remember { mutableStateOf(false) }
@@ -124,12 +124,10 @@ fun ScreenCards(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {
-                            isDialop.value = true
-                        }
+                        onClick = onBack
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.close),
+                            painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = "Close"
                         )
                     }

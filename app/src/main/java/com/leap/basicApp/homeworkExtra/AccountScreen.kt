@@ -143,7 +143,7 @@ fun AccountScreen(){
             // Total Balance Card Section
             Box(
                 modifier = Modifier
-                    .height(240.dp)
+                    .height(220.dp)
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .background(
@@ -289,7 +289,7 @@ fun AccountCategorySection(
     accounts: List<BankAccount>
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Section Header Header
+
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween,

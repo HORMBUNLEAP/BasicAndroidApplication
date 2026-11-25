@@ -50,7 +50,10 @@ import com.leap.basicApp.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenCheckBox(){
+fun ScreenCheckBox(
+
+    onBack: () -> Unit = {}
+){
     data class CheckModel(
         val id: Int,
         var checked: Boolean,
@@ -78,7 +81,7 @@ fun ScreenCheckBox(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back ),
@@ -88,7 +91,7 @@ fun ScreenCheckBox(){
                 },
                 actions = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.outline_notifications),

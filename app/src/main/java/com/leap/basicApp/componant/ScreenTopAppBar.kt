@@ -30,7 +30,8 @@ import com.leap.basicApp.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenTopAppBar(){
+fun ScreenTopAppBar(onBack: () -> Unit = {}
+){
     val isDialop= remember { mutableStateOf(false) }
     if(isDialop.value){
         AlertDialog(
@@ -84,12 +85,10 @@ fun ScreenTopAppBar(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {
-                            isDialop.value = true
-                        }
+                        onClick = onBack
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.close),
+                            painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = "Close"
                         )
                     }

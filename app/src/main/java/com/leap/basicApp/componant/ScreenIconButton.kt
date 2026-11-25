@@ -36,7 +36,7 @@ import com.leap.basicApp.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun  ScreenIconButton(){
+fun  ScreenIconButton(onBack: () -> Unit = {}){
     var interactionSpurce = remember { MutableInteractionSource() }
     Scaffold(
         modifier = Modifier.navigationBarsPadding(),
@@ -44,10 +44,10 @@ fun  ScreenIconButton(){
             MediumTopAppBar(
                 navigationIcon = {
                     FilledIconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.icon),
+                            painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = null
                         )
                     }

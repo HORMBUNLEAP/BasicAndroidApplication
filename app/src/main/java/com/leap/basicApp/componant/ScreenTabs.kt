@@ -65,7 +65,7 @@ import com.leap.basicApp.ui.theme.PrimaryContainer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenTabs() {
+fun ScreenTabs(onBack: () -> Unit = {}) {
     val scope = rememberCoroutineScope ()
     var selectedIndex by remember { mutableIntStateOf(TabIndex.Overview.index) }
     val scrollState = rememberScrollState()
@@ -85,10 +85,10 @@ fun ScreenTabs() {
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_menu),
+                            painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = ""
                         )
                     }

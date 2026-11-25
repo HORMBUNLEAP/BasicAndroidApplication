@@ -46,7 +46,7 @@ import com.leap.basicApp.componant.ScreenSwitch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenSwitch() {
+fun ScreenSwitch(onBack: () -> Unit = {}) {
     var checked by remember { mutableStateOf(true) }
     Scaffold(
         modifier = Modifier.navigationBarsPadding(),
@@ -55,7 +55,7 @@ fun ScreenSwitch() {
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),

@@ -1,5 +1,6 @@
 package com.leap.basicApp.componant
 
+import android.R.attr.navigationIcon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,13 +44,22 @@ import com.leap.basicApp.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenSingleChoiceSegmentedButton(){
+fun ScreenSingleChoiceSegmentedButton(onBack: () -> Unit = {}){
     var label by remember { mutableStateOf(0) }
     val option = listOf("Day", "Week","Month")
     Scaffold(
         modifier = Modifier.navigationBarsPadding(),
         topBar = {
+
             LargeTopAppBar(
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_arrow_back),
+                            contentDescription = "Back"
+                        )
+                    }
+                },
                 title = {
                     Text(
                         text = "Single Choice Segment Button"

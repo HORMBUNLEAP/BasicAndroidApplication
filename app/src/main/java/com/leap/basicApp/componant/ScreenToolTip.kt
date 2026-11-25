@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenToolTip() {
+fun ScreenToolTip(onBack: () -> Unit = {}) {
     val states = rememberTooltipState()
     val scope = rememberCoroutineScope ()
 
@@ -70,11 +70,11 @@ fun ScreenToolTip() {
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_menu),
-                            contentDescription = ""
+                            painter = painterResource(R.drawable.ic_arrow_back),
+                            contentDescription = "back"
                         )
                     }
                 },

@@ -82,7 +82,7 @@ import com.leap.basicApp.ui.font.fontFamily
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenTextField() {
+fun ScreenTextField(onBack: () -> Unit = {}) {
     var textValue1 by remember { mutableStateOf("") }
     var textValue2 by remember { mutableStateOf("") }
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -97,7 +97,7 @@ fun ScreenTextField() {
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),

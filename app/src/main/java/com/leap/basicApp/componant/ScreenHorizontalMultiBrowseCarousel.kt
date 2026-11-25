@@ -27,12 +27,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.carousel.CarouselDefaults
 import androidx.compose.material3.carousel.HorizontalUncontainedCarousel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenHorizontalMultiBrowseCarousel() {
+fun ScreenHorizontalMultiBrowseCarousel(onBack: () -> Unit = {}) {
     data class ItemModel(
         val id : Int,
         val title: String,
@@ -91,6 +93,14 @@ fun ScreenHorizontalMultiBrowseCarousel() {
         modifier = Modifier.navigationBarsPadding(),
         topBar = {
             LargeTopAppBar(
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_arrow_back),
+                            contentDescription = "Back"
+                        )
+                    }
+                },
                 title = {
                     Text(
                         text = "HorizontalMultiBrowseCarousel"

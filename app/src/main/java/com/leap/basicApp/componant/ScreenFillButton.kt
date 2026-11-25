@@ -45,6 +45,7 @@ import com.leap.basicApp.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScreenFillButton(
+    onBack: () -> Unit = {}
 ){
     var text by remember { mutableStateOf("Hello World") }
     var isCheck by remember { mutableStateOf(false) }
@@ -54,10 +55,10 @@ fun ScreenFillButton(
             MediumTopAppBar(
                 navigationIcon = {
                     FilledIconButton(
-                        onClick = {}
+                        onClick = onBack
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.icon),
+                            painter = painterResource(R.drawable.ic_arrow_back),
                             contentDescription = null
                         )
                     }

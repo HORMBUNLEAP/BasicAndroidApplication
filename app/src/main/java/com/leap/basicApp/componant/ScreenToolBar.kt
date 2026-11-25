@@ -90,7 +90,7 @@ import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenToolBar(){
+fun ScreenToolBar(onBack: () -> Unit = {}){
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val scrollBehavior01 = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
     Scaffold(
@@ -102,11 +102,11 @@ fun ScreenToolBar(){
                 scrollBehavior = scrollBehavior,
                 navigationIcon = {
                     IconButton(
-                        onClick = {},
+                        onClick = onBack,
 
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_menu ),
+                            painter = painterResource(R.drawable.ic_arrow_back ),
                             contentDescription = ""
                         )
                     }

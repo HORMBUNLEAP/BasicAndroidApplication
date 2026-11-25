@@ -81,7 +81,7 @@ import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ScreenNavigationBar(){
+fun ScreenNavigationBar(onBack: () -> Unit = {}){
     data class NavigationBarItem(
         val id : Int,
         @DrawableRes val icon: Int,
@@ -101,7 +101,7 @@ fun ScreenNavigationBar(){
             TopAppBar(
                 navigationIcon = {
                     IconButton(
-                        onClick = {},
+                        onClick = onBack,
 
                     ) {
                         Icon(
