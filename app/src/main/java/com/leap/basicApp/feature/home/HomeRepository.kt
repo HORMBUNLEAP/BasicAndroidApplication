@@ -13,7 +13,8 @@ class HomeRepository {
             id = 1,
             title = "Badge",
             description = "Click here to see badge",
-            route = BadgeScreen
+            route = BadgeScreen,
+            iconUrl = "https://img.icons8.com/color/96/help.png"
         )
     )
 

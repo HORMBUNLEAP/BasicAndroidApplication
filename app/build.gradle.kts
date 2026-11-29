@@ -52,6 +52,9 @@ dependencies {
     // Correctly placed inside the block using your version catalog
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 
+    // permission handler
+    implementation(libs.com.google.accompanist.permissions)
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
@@ -59,4 +62,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    implementation("io.coil-kt.coil3:coil-compose:3.1.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.1.0")
 }

@@ -1,5 +1,7 @@
 package com.leap.basicApp.util
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
@@ -9,6 +11,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.leap.basicApp.componant.*
 import com.leap.basicApp.feature.badge.ScreenBadge01
 import com.leap.basicApp.feature.home.ScreenHome01
+import com.leap.basicApp.feature.notification_permission.ScreenNotificationPermission
 import com.leap.basicApp.feature.profile.ScreenProfile
 import kotlinx.serialization.Serializable
 
@@ -37,11 +40,13 @@ data object TextFieldScreen
 data object ToolTipScreen
 data object TopAppBarScreen
 data object HorizontalCarouselScreen
+data object NotificationPermissionScreen
 
 @Serializable
 data class UserProfile(val id: String)
 
 // ===================== NAVIGATION =====================
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun AppNavigation() {
     val backStack = remember { mutableStateListOf<Any>(HomeScreen) }
@@ -154,6 +159,11 @@ fun AppNavigation() {
                     ScreenProfile(
                         id = key.id,
                         onBack = { backStack.removeLastOrNull() }
+                    )
+                }
+                is NotificationPermissionScreen-> NavEntry(key){
+                    ScreenNotificationPermission (
+                        onBack = { backStack.removeLastOrNull()}
                     )
                 }
 
