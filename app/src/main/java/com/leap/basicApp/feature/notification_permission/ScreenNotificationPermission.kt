@@ -35,13 +35,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationCompat
-
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.leap.basicApp.feature.notification.NotificationVM
 
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
 @Composable
 fun ScreenNotificationPermission(
+    notificationVM: NotificationVM = viewModel(),
     onBack:() -> Unit
 ) {
     val context = LocalContext.current
