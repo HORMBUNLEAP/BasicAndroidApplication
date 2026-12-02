@@ -10,9 +10,11 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import com.leap.basicApp.componant.*
 import com.leap.basicApp.feature.badge.ScreenBadge01
-import com.leap.basicApp.feature.home.ScreenHome01
+import com.leap.basicApp.feature.home.ScreenHome
+import com.leap.basicApp.feature.notification.ScreenNotification
 import com.leap.basicApp.feature.notification_permission.ScreenNotificationPermission
 import com.leap.basicApp.feature.profile.ScreenProfile
+import com.leap.basicApp.feature.userapi.ScreenUserApi
 import kotlinx.serialization.Serializable
 
 // ===================== ROUTE OBJECTS =====================
@@ -42,6 +44,10 @@ data object TopAppBarScreen
 data object HorizontalCarouselScreen
 data object NotificationPermissionScreen
 
+data object UserApiScreen
+
+data object NotificationScreen
+
 @Serializable
 data class UserProfile(val id: String)
 
@@ -51,13 +57,16 @@ data class UserProfile(val id: String)
 fun AppNavigation() {
     val backStack = remember { mutableStateListOf<Any>(HomeScreen) }
 
+    fun onBack(){
+        backStack.removeLastOrNull()
+    }
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         entryProvider = { key ->
             when (key) {
                 is HomeScreen -> NavEntry(key) {
-                    ScreenHome01(
+                    ScreenHome(
                         onClickItem = { route -> backStack.add(route) },
                         onClickProfile = { id -> backStack.add(UserProfile(id.toString())) }
                     )
@@ -163,9 +172,20 @@ fun AppNavigation() {
                 }
                 is NotificationPermissionScreen-> NavEntry(key){
                     ScreenNotificationPermission (
+                        onBack = { onBack() }
+                    )
+                }
+                is UserApiScreen-> NavEntry(key){
+                    ScreenUserApi(
                         onBack = { backStack.removeLastOrNull()}
                     )
                 }
+                is NotificationScreen-> NavEntry(key){
+                    ScreenNotification(
+                        onBack = { backStack.removeLastOrNull()}
+                    )
+                }
+
 
                 else -> NavEntry(Unit) {
                     Text("Unknown Route")

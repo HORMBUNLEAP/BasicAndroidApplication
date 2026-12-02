@@ -74,6 +74,12 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
 
+    // upload picture
+    implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // gson convertor
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

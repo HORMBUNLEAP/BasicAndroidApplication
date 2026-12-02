@@ -1,10 +1,11 @@
 package com.leap.basicApp.network
 
-import com.leap.basicApp.model.User
+import com.leap.basicApp.model.response.UserApiResponse
+import retrofit2.Response
 import retrofit2.http.GET
 
 interface ApiService {
 
-    @GET("/users")
-    suspend fun getUsers(): List<User>
+    @GET("api/users")
+    suspend fun getUsers(): Response<List<UserApiResponse>>
 }
