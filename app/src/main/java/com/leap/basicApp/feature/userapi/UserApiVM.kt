@@ -20,6 +20,14 @@ class UserApiVM : ViewModel() {
         MutableStateFlow(BaseUiState.None)
     val createUserState = _createUserUiState.asStateFlow()
 
+    private val _updateUserUiState: MutableStateFlow<BaseUiState<UserApiResponse>> =
+        MutableStateFlow(BaseUiState.None)
+    val updateUserState = _updateUserUiState.asStateFlow()
+
+    private val _deleteUserUiState: MutableStateFlow<BaseUiState<Unit>> =
+        MutableStateFlow(BaseUiState.None)
+    val deleteUserState = _deleteUserUiState.asStateFlow()
+
     fun getUserList() {
         viewModelScope.launch {
             _userListUiState.value = BaseUiState.Loading
@@ -42,28 +50,83 @@ class UserApiVM : ViewModel() {
     }
 
     fun createUser(name: String, age: Int) {
-
         viewModelScope.launch {
             try {
-                _createUserUiState.emit(BaseUiState.Loading)
+                _createUserUiState.value = BaseUiState.Loading
                 val body = UserApiRequest(name = name, age = age)
                 val response = RetrofitClient.instance.createUser(body)
                 if (response.isSuccessful) {
-                    val body = response.body()
-                    if (body?.data != null){
-                        _createUserUiState.emit(
-                            BaseUiState.Success(body)
-                        )
+                    val responseBody = response.body()
+                    if (responseBody != null) {
+                        _createUserUiState.value = BaseUiState.Success(responseBody)
+                        getUserList()
+                    } else {
+                        _createUserUiState.value = BaseUiState.Error("Empty response body")
                     }
-
-                }else{
-                    _createUserUiState.emit(BaseUiState.Error(response.message()))
+                } else {
+                    _createUserUiState.value =
+                        BaseUiState.Error("Error ${response.code()}: ${response.message()}")
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                _createUserUiState.emit(BaseUiState.ErrorWithException(e.message ?:"Unknown Error"))
+                _createUserUiState.value =
+                    BaseUiState.ErrorWithException(e.message ?: "Unknown Error")
             }
         }
+    }
+
+    fun updateUser(id: Int, name: String, age: Int) {
+        viewModelScope.launch {
+            try {
+                _updateUserUiState.value = BaseUiState.Loading
+                val body = UserApiRequest(id = id, name = name, age = age)
+                val response = RetrofitClient.instance.updateUser(id, body)
+                if (response.isSuccessful) {
+                    val updatedUser = response.body() ?: UserApiResponse(id, name, age)
+                    _updateUserUiState.value = BaseUiState.Success(updatedUser)
+                    getUserList()
+                } else {
+                    _updateUserUiState.value =
+                        BaseUiState.Error("Error ${response.code()}: ${response.message()}")
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                _updateUserUiState.value =
+                    BaseUiState.ErrorWithException(e.message ?: "Unknown Error")
+            }
+        }
+    }
+
+    fun deleteUser(id: Int) {
+        viewModelScope.launch {
+            try {
+                _deleteUserUiState.value = BaseUiState.Loading
+                val response = RetrofitClient.instance.deleteUser(id)
+                if (response.isSuccessful) {
+                    _deleteUserUiState.value = BaseUiState.Success(Unit)
+                    getUserList()
+                } else {
+                    _deleteUserUiState.value =
+                        BaseUiState.Error("Error ${response.code()}: ${response.message()}")
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                _deleteUserUiState.value =
+                    BaseUiState.ErrorWithException(e.message ?: "Unknown Error")
+            }
+        }
+    }
+
+    fun resetCreateUserState() {
+        _createUserUiState.value = BaseUiState.None
+    }
+
+    fun resetUpdateUserState() {
+        _updateUserUiState.value = BaseUiState.None
+    }
+
+    fun resetDeleteUserState() {
+        _deleteUserUiState.value = BaseUiState.None
     }
 
     init {
